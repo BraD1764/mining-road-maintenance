@@ -13,8 +13,8 @@ rows = []
 
 for seg in range(1, N_SEGMENTS + 1):
     seg_id = f"SEG-{seg:02d}"
-    base_vibration = np.random.uniform(1.0, 2.0)
-    deterioration_rate = np.random.uniform(0.002, 0.006)
+    base_vibration = np.random.uniform(1.2, 2.0)
+    deterioration_rate = np.random.uniform(0.008, 0.018)   # faster degradation
     base_speed = np.random.uniform(25, 40)
     traffic_factor = np.random.uniform(0.8, 1.2)
 
@@ -22,12 +22,10 @@ for seg in range(1, N_SEGMENTS + 1):
         for hour in range(HOURS):
             ts = START_DATE + timedelta(days=day, hours=hour)
 
-            # Day/night shift traffic pattern
             is_day = 6 <= hour < 18
             shift = "Day" if is_day else "Night"
             hour_factor = 1.0 if is_day else 0.6
 
-            # Deterioration grows over time
             age_factor = day * deterioration_rate
 
             vibration = base_vibration + age_factor + np.random.normal(0, 0.15)
@@ -39,7 +37,6 @@ for seg in range(1, N_SEGMENTS + 1):
             avg_speed = base_speed - speed_drop + np.random.normal(0, 1.5)
             avg_speed = max(avg_speed, 10)
 
-            # Label: repair needed when vibration crosses threshold (with noise)
             threshold = 2.8 + np.random.normal(0, 0.2)
             maintenance_required = int(vibration > threshold)
 
